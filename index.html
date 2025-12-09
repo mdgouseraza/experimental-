@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Tracker Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="glassmorphism sticky-header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo">
+                    <div class="logo-icon">₿</div>
+                    <h1>CryptoDash</h1>
+                </div>
+            </div>
+            
+            <div class="search-section">
+                <div class="search-container">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        class="search-input" 
+                        placeholder="Search by name or symbol..."
+                        aria-label="Search cryptocurrencies"
+                    >
+                    <button id="searchButton" class="search-button" aria-label="Search">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="header-icons">
+                <button class="icon-button watchlist-btn" aria-label="View watchlist">
+                    <i class="fas fa-star"></i>
+                </button>
+                <button class="icon-button refresh-btn" id="refreshButton" aria-label="Refresh data">
+                    <i class="fas fa-sync-alt"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero glassmorphism">
+            <div class="hero-content">
+                <div class="market-stats">
+                    <h2 class="hero-title">Global Market Overview</h2>
+                    <div class="market-cap">
+                        <span class="stat-label">Total Market Cap</span>
+                        <span class="stat-value shimmer">$1.78T</span>
+                    </div>
+                    <div class="market-change">
+                        <span class="stat-label">24h Change</span>
+                        <span class="stat-value positive">+2.4%</span>
+                    </div>
+                </div>
+                <div class="sparkline-container">
+                    <div class="sparkline-title">Market Trend (7d)</div>
+                    <div class="sparkline">
+                        <div class="sparkline-line"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="crypto-section">
+            <div class="section-header">
+                <h2>Top Cryptocurrencies</h2>
+                <div class="table-controls">
+                    <div class="view-toggle">
+                        <button class="view-btn active" id="tableView" aria-label="Table view">
+                            <i class="fas fa-table"></i>
+                        </button>
+                        <button class="view-btn" id="cardView" aria-label="Card view">
+                            <i class="fas fa-th-large"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-container glassmorphism">
+                <div class="table-responsive">
+                    <table class="crypto-table" id="cryptoTable">
+                        <thead class="sticky-thead">
+                            <tr>
+                                <th>#</th>
+                                <th class="coin-col">Coin</th>
+                                <th>Price</th>
+                                <th>24h Change</th>
+                                <th>Volume (24h)</th>
+                                <th>Sparkline</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cryptoTableBody">
+                            <!-- Table rows will be inserted by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="cards-container" id="cardsContainer">
+                <!-- Cards will be inserted by JavaScript -->
+            </div>
+
+            <div class="search-results-container" id="searchResults">
+                <!-- Search results will be displayed here -->
+            </div>
+
+            <div class="loading-indicator" id="loadingIndicator">
+                <div class="pulse-loader">
+                    <div class="pulse-dot"></div>
+                    <div class="pulse-dot"></div>
+                    <div class="pulse-dot"></div>
+                </div>
+                <p>Loading cryptocurrency data...</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="glassmorphism">
+        <div class="footer-content">
+            <p>&copy; 2023 CryptoDash. All rights reserved.</p>
+            <p class="attribution">Data provided by <a href="https://www.coingecko.com/" style="color: aqua;">CoinGecko API</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
